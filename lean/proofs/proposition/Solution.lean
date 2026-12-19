@@ -1,7 +1,7 @@
 import Mathlib
 import Target
 open Matrix
-attribute [instance] Complex.partialOrder
+noncomputable instance : PartialOrder ℂ := Complex.partialOrder
 
 noncomputable def spV (A : Matrix (Fin 4) (Fin 4) ℂ) (hA : A.IsHermitian) (m : Fin 4) : Fin 4 → ℂ :=
   ⇑(hA.eigenvectorBasis m)
